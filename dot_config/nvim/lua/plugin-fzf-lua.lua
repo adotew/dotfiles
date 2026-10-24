@@ -3,20 +3,6 @@ return {
     'ibhagwan/fzf-lua',
     cmd = 'FzfLua',
     dependencies = { 'nvim-mini/mini.icons' },
-    init = function()
-      vim.api.nvim_create_autocmd('VimEnter', {
-        group = vim.api.nvim_create_augroup('fzf-lua-startup', { clear = true }),
-        once = true,
-        callback = function()
-          if vim.fn.argc() ~= 0 then return end
-          local picker = vim.env.NVIM_FZF or 'files'
-          if picker == '' or picker == 'none' then return end
-          local fzf = require 'fzf-lua'
-          if type(fzf[picker]) ~= 'function' then return end
-          fzf[picker]()
-        end,
-      })
-    end,
     keys = function()
       local fzf = function(name, opts)
         return function() require('fzf-lua')[name](opts or {}) end

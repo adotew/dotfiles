@@ -1,12 +1,12 @@
 return {
   'stevearc/oil.nvim',
+  config = function(_, opts)
+    require('oil').setup(opts)
+    -- open during startup instead of VimEnter, so the empty buffer is never drawn
+    if vim.fn.argc() == 0 and not vim.tbl_contains(vim.v.argv, '-') then require('oil').open() end
+  end,
   keys = {
     { '<leader>o', '<cmd>Oil<CR>', desc = '[O]pen [O]il' },
-    {
-      '<leader>oh',
-      function() require('oil').toggle_hidden() end,
-      desc = 'Toggle [O]il [H]idden files',
-    },
   },
   opts = {
     default_file_explorer = true,
