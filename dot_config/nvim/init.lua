@@ -198,7 +198,7 @@ require('lazy').setup({
 
       local servers = {
         clangd = {},
-        basedpyright = {}, -- hover/types; ruff handles lint/format
+        ty = {}, -- hover/types; ruff handles lint/format
         ruff = {},
         rust_analyzer = {},
         svelte = {},
@@ -234,7 +234,7 @@ require('lazy').setup({
       require('mason-tool-installer').setup {
         ensure_installed = {
           'clangd',
-          'basedpyright',
+          'ty',
           'ruff',
           'rust-analyzer',
           'typescript-language-server',
