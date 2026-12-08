@@ -2,9 +2,6 @@ return {
   {
     'sindrets/diffview.nvim',
     cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewFileHistory' },
-    keys = {
-      { '<leader>gv', '<cmd>DiffviewOpen<cr>', desc = '[G]it Diff [V]iew' },
-    },
     opts = {
       enhanced_diff_hl = true,
       default_args = {
