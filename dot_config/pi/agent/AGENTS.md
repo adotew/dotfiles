@@ -1,6 +1,6 @@
 # Preferences
 
-- Reply in English. Be concise: no preamble, no recap of what you just did.
+- Be concise: no preamble, no recap of what you just did.
 - Prefer lean, readable, maintainable solutions. Simplest thing that works; no speculative abstractions.
 - Match the existing code's style and idioms.
 - Avoid unnecessary comments. Comment only to explain important or non-obvious details, not what the code already makes clear.

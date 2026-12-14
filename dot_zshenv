@@ -1,1 +1,2 @@
 export PATH="/Users/ado0810/Documents/flutter/bin:$PATH"
+. "$HOME/.cargo/env"

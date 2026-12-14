@@ -34,19 +34,39 @@ return {
         },
       }
     end,
-    opts = {
-      winopts = {
-        border = 'rounded',
-        preview = { border = 'rounded' },
-      },
-      files = {
-        hidden = true,
-        rg_opts = '--color=never --files --hidden --follow --glob=!.git/*',
-      },
-      grep = {
-        rg_opts = '--column --line-number --no-heading --color=always --smart-case --hidden --glob=!.git/*',
-      },
-    },
+    opts = function()
+      local excludes = {
+        '.git',
+        'node_modules',
+        '.venv',
+        'venv',
+        '__pycache__',
+        'target',
+        'dist',
+        'build',
+        '.next',
+        '.svelte-kit',
+        '.cache',
+        'DerivedData',
+      }
+      local fd_excludes = table.concat(vim.tbl_map(function(d) return '--exclude ' .. d end, excludes), ' ')
+      local rg_excludes = table.concat(vim.tbl_map(function(d) return "--glob '!**/" .. d .. "/**'" end, excludes), ' ')
+
+      return {
+        winopts = {
+          border = 'rounded',
+          preview = { border = 'rounded' },
+        },
+        files = {
+          hidden = true,
+          fd_opts = '--color=never --type f --type l --hidden --follow ' .. fd_excludes,
+          rg_opts = '--color=never --files --hidden --follow ' .. rg_excludes,
+        },
+        grep = {
+          rg_opts = '--column --line-number --no-heading --color=always --smart-case --hidden ' .. rg_excludes,
+        },
+      }
+    end,
     config = function(_, opts)
       local fzf = require 'fzf-lua'
       fzf.setup(opts)

@@ -16,23 +16,15 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   float movedAt = iTime - iTimeCursorChange;
   vec2 currentCenter = cursorCenter(iCurrentCursor);
   vec2 previousCenter = cursorCenter(iPreviousCursor);
-  float cursorSpan = max(max(iCurrentCursor.z, iCurrentCursor.w), 1.0);
 
   float activeMove = step(distance(currentCenter, previousCenter), 0.5);
   activeMove = 1.0 - activeMove;
 
-  float moveFade = exp(-movedAt * 8.0) * activeMove;
-  float lineWidth = max(cursorSpan * 0.42, 2.0);
+  float moveFade = exp(-movedAt * 6.0) * activeMove;
+  float halfWidth = max(min(iCurrentCursor.z, iCurrentCursor.w) * 0.5, 1.5);
   float trailDist = distanceToSegment(fragCoord.xy, previousCenter, currentCenter);
-  float trailMask = exp(-trailDist / lineWidth) * moveFade * 0.92;
+  // hard edge with 1px antialiasing instead of a soft glow falloff
+  float trailMask = (1.0 - smoothstep(halfWidth - 1.0, halfWidth, trailDist)) * moveFade;
 
-  float headDist = length(fragCoord.xy - currentCenter);
-  float headGlow = exp(-headDist / max(cursorSpan * 0.7, 2.0)) * 0.28;
-
-  vec3 trailColor = mix(iCursorColor, vec3(1.0), 0.12);
-  vec3 color = base.rgb;
-  color += trailColor * trailMask;
-  color += trailColor * headGlow;
-
-  fragColor = vec4(color, base.a);
+  fragColor = vec4(mix(base.rgb, iCursorColor.rgb, trailMask), base.a);
 }

@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.0.2",
+  "lastChangelogVersion": "1.10.0",
   "quietStartup": true,
   "enableInstallTelemetry": false,
   "deviceId": "882c0370-35e0-49c4-8caa-376e92113291",
@@ -7,14 +7,25 @@
   "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "medium",
   "enabledModels": [
-    "openai/gpt-6-luna",
-    "openai/gpt-6.1-sol",
-    "claude-bridge/claude-opus-5-5"
+    "claude-bridge/claude-opus-5-5",
+    "claude-bridge/claude-haiku-5-5"
   ],
   "packages": [
     "npm:pi-lens",
-    "npm:@dietrichgebert/ponytail",
+    "npm:pi-web-access",
     "npm:pi-claude-bridge",
-    "npm:pi-web-access"
-  ]
+    "npm:@juicesharp/rpiv-ask-user-question"
+  ],
+  "images": {
+    "blockImages": false
+  },
+  "showHardwareCursor": true,
+  "tuiMode": "regular",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.1",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  },
+  "compaction": {
+    "enabled": true
+  }
 }

@@ -60,7 +60,9 @@ vim.diagnostic.config {
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
   virtual_text = true,
   virtual_lines = false,
-  jump = { float = true },
+  jump = {
+    on_jump = function(_, bufnr) vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor' } end,
+  },
 }
 
 local autoread_augroup = vim.api.nvim_create_augroup('config-autoread', { clear = true })
@@ -198,9 +200,11 @@ require('lazy').setup({
 
       local servers = {
         clangd = {},
+        gopls = {},
         ty = {}, -- hover/types; ruff handles lint/format
         ruff = {},
         rust_analyzer = {},
+        sourcekit = {}, -- Swift; ships with Xcode, not Mason
         svelte = {},
         ts_ls = {},
         lua_ls = {
@@ -234,9 +238,12 @@ require('lazy').setup({
       require('mason-tool-installer').setup {
         ensure_installed = {
           'clangd',
+          'gopls',
+          'goimports',
           'ty',
           'ruff',
           'rust-analyzer',
+          'svelte-language-server',
           'typescript-language-server',
           'lua-language-server',
           'stylua',
@@ -282,6 +289,7 @@ require('lazy').setup({
       formatters_by_ft = {
         lua = { 'stylua' },
         python = { 'ruff_format' },
+        go = { 'goimports' },
         typescript = { 'prettierd', 'prettier', stop_after_first = true },
         typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
         javascript = { 'prettierd', 'prettier', stop_after_first = true },
@@ -351,6 +359,10 @@ require('lazy').setup({
         'c',
         'cpp',
         'diff',
+        'go',
+        'gomod',
+        'gosum',
+        'gowork',
         'html',
         'javascript',
         'json',
