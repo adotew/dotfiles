@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.0.2",
+  "lastChangelogVersion": "1.10.0",
   "quietStartup": true,
   "enableInstallTelemetry": false,
   "deviceId": "882c0370-35e0-49c4-8caa-376e92113291",
@@ -16,5 +16,10 @@
     "npm:@dietrichgebert/ponytail",
     "npm:pi-claude-bridge",
     "npm:pi-web-access"
-  ]
+  ],
+  "steeringMode": "all",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.2",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  }
 }
