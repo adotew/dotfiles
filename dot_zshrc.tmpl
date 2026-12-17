@@ -89,13 +89,8 @@ source $ZSH/oh-my-zsh.sh
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
 
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
-
+export EDITOR="nvim"
+export VISUAL="$EDITOR"
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
@@ -167,6 +162,36 @@ export PI_CODING_AGENT_DIR="$HOME/.config/pi/agent"
 
 # Prefer the Pi startup splash wrapper over the managed launcher.
 export PATH="$HOME/.local/bin:$PATH"
+# >>> Photon CLI >>>
+case ":$PATH:" in
+  *:"$HOME/.photon/bin":*) ;;
+  *) export PATH="$PATH:$HOME/.photon/bin" ;;
+esac
+# <<< Photon CLI <<<
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+alias oc="opencode"
+
+# hunk
+export PATH="$HOME/.hunk/bin:$PATH"
+
+# Hutch
+export PATH="$HOME/.hutch/bin:$PATH"
+
+# Antigravity CLI
+export PATH="$HOME/.local/bin:$PATH"
+
+# Chat mode: chat [pi|oc]
+chat() {
+  local tool=${1:-oc}
+  (( $# )) && shift
+  case $tool in
+    pi) (cd ~/chat && pi "$@") ;;
+    oc) (cd ~/chat && opencode "$@") ;;
+    *)  echo "usage: chat [pi|oc]" >&2; return 1 ;;
+  esac
+}
 {{- if eq .chezmoi.os "linux" }}
 
 export PATH="$HOME/.pi/agent/bin:$HOME/bin:$PATH"

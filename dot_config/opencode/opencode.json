@@ -1,6 +1,21 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "plugin" : [
-    ".\/plugins\/cmux-session.js"
-  ]
+  "mcp": {
+    "paper": {
+      "type": "local",
+      "command": [
+        "/Users/ado0810/.paper/bin/paper",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "smrt": {
+      "type": "local",
+      "command": [
+        "/Applications/Smrt.app/Contents/MacOS/Smrt",
+        "/Applications/Smrt.app/Contents/Resources/app.asar/build/mcp.cjs"
+      ],
+      "environment": { "ELECTRON_RUN_AS_NODE": "1" },
+      "enabled": true
+    }
+  }
 }
